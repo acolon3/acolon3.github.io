@@ -19,8 +19,10 @@
   <div class="wrap">
     <a class="brand" href="#top">Anthony M. Colón</a>
     <ul>
-      <li><a href="#telematics">Telematics platform</a></li>
+      <li><a href="#att-org">AT&amp;T org</a></li>
       <li><a href="#network">Network platform</a></li>
+      <li><a href="#lytx-org">Lytx org</a></li>
+      <li><a href="#telematics">Telematics platform</a></li>
       <li><a href="#jobtracker">Job Search Auto-Pilot</a></li>
       <li><a href="#about">About</a></li>
     </ul>
@@ -31,7 +33,7 @@
   <div class="wrap">
     <p class="eyebrow">Data Platform Architecture Portfolio</p>
     <h1>Data platforms I have designed and led, from collection to reporting.</h1>
-    <p class="lead">I'm an engineering leader with 17+ years building streaming, ETL, lakehouse and analytics platforms. Each diagram below follows data through four stages: collection and publish, ETL, storage, and reporting. Highlight views trace one path at a time.</p>
+    <p class="lead">I'm an engineering leader with 17+ years building streaming, ETL, lakehouse and analytics platforms. Each platform below comes after the organization I built to run it. Each diagram follows data through four stages: collection and publish, ETL, storage, and reporting. Highlight views trace one path at a time.</p>
     <ul class="chips">
       <li>Apache Kafka</li><li>Apache Flink</li><li>Apache Iceberg</li><li>ClickHouse</li>
       <li>Amazon Redshift</li><li>Snowflake</li><li>Amazon Bedrock</li><li>Azure</li><li>Python · Go · Java</li>
@@ -45,54 +47,50 @@
   </div>
 </header>
 
-<!-- ============ TELEMATICS ============ -->
-<section class="project" id="telematics">
+<!-- ============ AT&T ORG ============ -->
+<section class="project org-section" id="att-org">
   <div class="wrap">
-    <div class="project-head">
-      <div>
-        <span class="tag">AWS · Streaming · Lakehouse · AI analytics</span>
-        <h2>Telematics Data Platform</h2>
-        <p class="context">Sr. Manager, Software Engineering, Data Platforms · fleet telematics</p>
-        <p>Telematics devices, one per fleet vehicle, emit JSON events. A C# collector publishes them to Apache Kafka on Amazon MSK. From there, each data set is consumed by whichever of three paths fits its latency and cost needs, and lands in a store chosen for how it will be read.</p>
-        <p>Engineers query with Athena, analysts connect over JDBC, and the customer application reads through a GraphQL API. Customers can also ask questions in plain language: Amazon Bedrock turns the question into a query against the Cube semantic layer, which runs it through the same GraphQL API.</p>
+    <span class="tag">Leadership · Organization model</span>
+    <h2>AT&amp;T organization model</h2>
+    <p class="intro">How I structured the teams behind the telecom network data platform: who reported to me, how many people were on each team, and what each team owned.</p>
+    <!-- AT&T -->
+    <div class="org">
+      <div class="org-head">
+        <p class="context">Associate Technical Director · six teams · 32 to 45 people</p>
       </div>
-      <aside class="facts">
-        <h3>What I led</h3>
-        <ul>
-          <li>Migrated data from Redshift to Amazon S3 Tables on Apache Iceberg</li>
-          <li>Designed and integrated ClickHouse, then moved the app serving layer to it for millisecond responses</li>
-          <li>Integrated the natural-language analytics agent: Bedrock prompts, Cube semantic layer, data-object tuning</li>
-          <li>Built a framework so teams onboard new pipelines to Redshift, Iceberg and ClickHouse</li>
+      <div class="org-chart">
+        <div class="org-root"><b>Associate Technical Director</b></div>
+        <ul class="org-teams six">
+          <li class="team">
+            <h4>Infrastructure</h4><span class="count">4</span>
+            <p>Managed the platform infrastructure: AKS, the TICK stack, ELK, ETL and Snowflake.</p>
+            <ul class="mini"><li>AKS</li><li>TICK</li><li>ELK</li><li>ETL</li><li>Snowflake</li></ul>
+          </li>
+          <li class="team">
+            <h4>Collections</h4><span class="count">5</span>
+            <p>Designed and built Java collectors and publishers.</p>
+            <ul class="mini"><li>Java</li></ul>
+          </li>
+          <li class="team">
+            <h4>ETL</h4><span class="count">3</span>
+            <p>Designed and built consumers and ETL logic, including the Metadata Framework.</p>
+            <ul class="mini"><li>GoLang</li><li>Python</li><li>Telegraf</li><li>Logstash</li><li>Metadata Framework</li></ul>
+          </li>
+          <li class="team">
+            <h4>Database Developers</h4><span class="count">12–25</span>
+            <p>Data models, data engineering, post-load processing, data exports and database API models.</p>
+            <ul class="mini"><li>Snowflake</li><li>Elasticsearch</li><li>InfluxDB</li><li>PostgreSQL</li><li>Vertica</li><li>Teradata</li><li>Oracle</li></ul>
+          </li>
+          <li class="team">
+            <h4>DBA</h4><span class="count">4</span>
+            <p>Daily database health and monitoring, optimization, cost tuning, developer support, and standards enforcement.</p>
+          </li>
+          <li class="team">
+            <h4>Operations</h4><span class="count">4</span>
+            <p>Daily monitoring, incident response, data recovery, user engagement, and dashboard and alarm requirements.</p>
+          </li>
         </ul>
-        <h3>Design choices</h3>
-        <ul>
-          <li>One bus, three consumption paths, matched to each data set</li>
-          <li>Iceberg as the low-cost system of record, exposed as Redshift external tables and ClickHouse materialized views</li>
-        </ul>
-      </aside>
-    </div>
-
-    <figure class="hero-fig">
-      <a href="diagrams/telematics-data-platform-overview.png" target="_blank" rel="noopener"><img src="diagrams/telematics-data-platform-overview.png" alt="Telematics data platform overview: devices to Kafka on MSK, three ETL paths into Redshift, Iceberg and ClickHouse, read by Athena, JDBC tools, GraphQL, and a natural-language query path through Bedrock and Cube." loading="lazy"></a>
-      <figcaption><b>End-to-end flow.</b> Collection and publish, ETL, storage, and reporting. Click to open full size.</figcaption>
-    </figure>
-
-    <div class="views">
-      <a class="view" href="diagrams/telematics-data-platform-flink.png" target="_blank" rel="noopener">
-        <img src="diagrams/telematics-data-platform-flink.png" alt="Apache Flink path highlighted" loading="lazy">
-        <div class="body"><h4><i style="background:var(--teal)"></i>Apache Flink path</h4>
-        <p>Managed Flink applies business rules and quality checks, lands Parquet on S3, and Redshift COPY bulk-loads it.</p></div>
-      </a>
-      <a class="view" href="diagrams/telematics-data-platform-msk.png" target="_blank" rel="noopener">
-        <img src="diagrams/telematics-data-platform-msk.png" alt="MSK streaming path highlighted" loading="lazy">
-        <div class="body"><h4><i style="background:var(--amber)"></i>MSK streaming path</h4>
-        <p>Redshift reads the MSK topic directly into streaming materialized views for low-latency data.</p></div>
-      </a>
-      <a class="view" href="diagrams/telematics-data-platform-python.png" target="_blank" rel="noopener">
-        <img src="diagrams/telematics-data-platform-python.png" alt="Python and S3 Tables path highlighted" loading="lazy">
-        <div class="body"><h4><i style="background:var(--violet)"></i>Python / S3 Tables path</h4>
-        <p>An in-house Python consumer writes Parquet to S3 Tables. Iceberg, via Glue, feeds Redshift and ClickHouse.</p></div>
-      </a>
+      </div>
     </div>
   </div>
 </section>
@@ -144,6 +142,99 @@
         <img src="diagrams/network-data-platform-xml.png" alt="XML path highlighted" loading="lazy">
         <div class="body"><h4><i style="background:var(--violet)"></i>XML path</h4>
         <p>Blob events trigger Java parsers that emit load-ready CSV for Snowflake, with a Parquet branch to Iceberg.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LYTX ORG ============ -->
+<section class="project org-section" id="lytx-org">
+  <div class="wrap">
+    <span class="tag">Leadership · Organization model</span>
+    <h2>Lytx organization model</h2>
+    <p class="intro">How I structured the teams behind the fleet telematics data platform, including an outsourced database operations vendor.</p>
+    <!-- Lytx -->
+    <div class="org">
+      <div class="org-head">
+        <p class="context">Sr. Manager, Data Platforms · four teams · 12 to 13 people</p>
+      </div>
+      <div class="org-chart">
+        <div class="org-root"><b>Sr. Manager, Data Platforms</b></div>
+        <ul class="org-teams four">
+          <li class="team">
+            <h4>Infrastructure</h4><span class="count">2</span>
+            <p>Redshift database definitions and cloud resource sizing and allocation, ClickHouse configuration, the S3 Tables Apache Iceberg design plan, and observability integration.</p>
+            <ul class="mini"><li>Amazon Redshift</li><li>ClickHouse</li><li>S3 Tables</li><li>Apache Iceberg</li><li>CloudWatch</li><li>New Relic</li><li>Honeycomb</li></ul>
+          </li>
+          <li class="team">
+            <h4>ETL</h4><span class="count">3</span>
+            <p>Built automated data pipeline frameworks for Apache Iceberg, Redshift and ClickHouse, and built and managed Airflow and Flink pipelines.</p>
+            <ul class="mini"><li>Apache Airflow</li><li>Apache Flink</li><li>Apache Iceberg</li><li>Amazon Redshift</li><li>ClickHouse</li></ul>
+          </li>
+          <li class="team">
+            <h4>Data Engineers</h4><span class="count">4</span>
+            <p>Complex post-load processing, application report models, data export services and optimized AI models. Built data quality checks and optimized GraphQL API queries.</p>
+            <ul class="mini"><li>GraphQL</li><li>Data quality</li><li>AI models</li></ul>
+          </li>
+          <li class="team vendor">
+            <h4>Database Operations</h4><span class="count">3–4</span>
+            <p>Outsourced vendor team. Monitored Redshift and ClickHouse issues and long-running queries, optimized and tuned for cloud cost, and acted as first responders to database incident alarms.</p>
+            <ul class="mini"><li>Amazon Redshift</li><li>ClickHouse</li><li>Vendor</li></ul>
+          </li>
+        </ul>
+      </div>
+      <p class="legend"><i class="sw solid"></i>In-house team <i class="sw dashed"></i>Outsourced vendor</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TELEMATICS ============ -->
+<section class="project" id="telematics">
+  <div class="wrap">
+    <div class="project-head">
+      <div>
+        <span class="tag">AWS · Streaming · Lakehouse · AI analytics</span>
+        <h2>Telematics Data Platform</h2>
+        <p class="context">Sr. Manager, Software Engineering, Data Platforms · fleet telematics</p>
+        <p>Telematics devices, one per fleet vehicle, emit JSON events. A C# collector publishes them to Apache Kafka on Amazon MSK. From there, each data set is consumed by whichever of three paths fits its latency and cost needs, and lands in a store chosen for how it will be read.</p>
+        <p>Engineers query with Athena, analysts connect over JDBC, and the customer application reads through a GraphQL API. Customers can also ask questions in plain language: Amazon Bedrock turns the question into a query against the Cube semantic layer, which runs it through the same GraphQL API.</p>
+      </div>
+      <aside class="facts">
+        <h3>What I led</h3>
+        <ul>
+          <li>Migrated data from Redshift to Amazon S3 Tables on Apache Iceberg</li>
+          <li>Designed and integrated ClickHouse, then moved the app serving layer to it for millisecond responses</li>
+          <li>Integrated the natural-language analytics agent: Bedrock prompts, Cube semantic layer, data-object tuning</li>
+          <li>Built a framework so teams onboard new pipelines to Redshift, Iceberg and ClickHouse</li>
+        </ul>
+        <h3>Design choices</h3>
+        <ul>
+          <li>One bus, three consumption paths, matched to each data set</li>
+          <li>Iceberg as the low-cost system of record, exposed as Redshift external tables and ClickHouse materialized views</li>
+        </ul>
+      </aside>
+    </div>
+
+    <figure class="hero-fig">
+      <a href="diagrams/telematics-data-platform-overview.png" target="_blank" rel="noopener"><img src="diagrams/telematics-data-platform-overview.png" alt="Telematics data platform overview: devices to Kafka on MSK, three ETL paths into Redshift, Iceberg and ClickHouse, read by Athena, JDBC tools, GraphQL, and a natural-language query path through Bedrock and Cube." loading="lazy"></a>
+      <figcaption><b>End-to-end flow.</b> Collection and publish, ETL, storage, and reporting. Click to open full size.</figcaption>
+    </figure>
+
+    <div class="views">
+      <a class="view" href="diagrams/telematics-data-platform-flink.png" target="_blank" rel="noopener">
+        <img src="diagrams/telematics-data-platform-flink.png" alt="Apache Flink path highlighted" loading="lazy">
+        <div class="body"><h4><i style="background:var(--teal)"></i>Apache Flink path</h4>
+        <p>Managed Flink applies business rules and quality checks, lands Parquet on S3, and Redshift COPY bulk-loads it.</p></div>
+      </a>
+      <a class="view" href="diagrams/telematics-data-platform-msk.png" target="_blank" rel="noopener">
+        <img src="diagrams/telematics-data-platform-msk.png" alt="MSK streaming path highlighted" loading="lazy">
+        <div class="body"><h4><i style="background:var(--amber)"></i>MSK streaming path</h4>
+        <p>Redshift reads the MSK topic directly into streaming materialized views for low-latency data.</p></div>
+      </a>
+      <a class="view" href="diagrams/telematics-data-platform-python.png" target="_blank" rel="noopener">
+        <img src="diagrams/telematics-data-platform-python.png" alt="Python and S3 Tables path highlighted" loading="lazy">
+        <div class="body"><h4><i style="background:var(--violet)"></i>Python / S3 Tables path</h4>
+        <p>An in-house Python consumer writes Parquet to S3 Tables. Iceberg, via Glue, feeds Redshift and ClickHouse.</p></div>
       </a>
     </div>
   </div>
